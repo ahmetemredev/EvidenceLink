@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; img-src 'self' data:; script-src 'self'; font-src 'self'; style-src 'self'; form-action 'none'; object-src 'none'; frame-src 'none'; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; img-src 'self'; script-src 'none'; font-src 'self'; style-src 'self'; form-action 'none'; object-src 'none'; frame-src 'none'; connect-src 'none'">
   <title>Evidence Link · Source context for coding agents</title>
-  <meta name="description" content="See how Evidence Link turns long file reads into traceable excerpts. Compare source lines and measured token counts in a two-file Python example.">
+  <meta name="description" content="Compare recorded token counts from one coding task with Evidence Link, a private API for coding agents.">
   <meta name="author" content="Ahmet Emre">
   <meta property="og:title" content="Evidence Link">
   <meta property="og:description" content="Smaller inputs for coding agents, with a clear path back to the source.">
@@ -21,15 +21,14 @@
   <link rel="canonical" href="https://ahmetemredev.github.io/EvidenceLink/">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css">
-  <script src="example.js" defer></script>
+  <link rel="stylesheet" href="site.css?v=b6cc536e20">
 </head>
 <body id="top">
 <a href="#main" class="skip">Skip to content</a>
 <header>
   <div class="wrap bar">
     <a class="brand" href="#top"><img src="assets/mark.svg" width="31" height="28" alt="">Evidence Link</a>
-    <nav aria-label="On this page"><a href="#example">Example</a><a href="#method">How it works</a><a href="#faq">FAQ</a></nav>
+    <nav aria-label="On this page"><a href="#example">Example</a><a href="#method">Scope</a><a href="#faq">FAQ</a></nav>
     <a class="gh" href="https://github.com/ahmetemredev/EvidenceLink"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4m0 4v8m0 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4M17 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4m0 4v1a4 4 0 0 1-4 4h-2a4 4 0 0 0-4 4"/></svg><span>GitHub</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
   </div>
 </header>
@@ -39,8 +38,8 @@
       <div class="intro">
         <div class="status"><i></i> Project preview <span>·</span> Private API</div>
         <h1 id="lead">Smaller inputs.<br><em>Traceable code.</em></h1>
-        <p>Evidence Link turns long file reads into focused excerpts for coding agents. Follow each excerpt back to the original file and line numbers.</p>
-        <div class="actions"><a class="primary" href="#example">Explore the example <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a><a class="text-link" href="#method">How it works <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+        <p>Evidence Link helps coding agents use fewer input tokens while keeping the original code easy to check.</p>
+        <div class="actions"><a class="primary" href="#example">Compare tokens <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a><a class="text-link" href="#method">What’s measured <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
       </div>
       <div class="art" aria-hidden="true">
         <div class="lattice"></div><img src="assets/layers.webp" width="1520" height="1307" alt="" fetchpriority="high">
@@ -49,64 +48,57 @@
     </div>
   </section>
   <section class="study wrap" id="example" aria-labelledby="exam">
-    <div class="label">01 <span></span> Worked example</div>
-    <div class="section-heading"><h2 id="exam">Find the remote delivery fee.</h2><span class="pill">Python · 2 files</span></div>
-    <p class="subtitle">The fee calculation lives in one file. The rate lives in another. Inspect the lines the agent needs to connect them.</p>
-    <div class="example">
-      <div class="reader">
-        <div class="toolbar">
-          <span class="tag"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7 2 12l5 5M17 7l5 5-5 5M14 4l-4 16"/></svg> Source viewer</span>
-          <div class="switch" role="group" aria-label="Choose the source view" hidden>
-            <button type="button" data-view="source" aria-pressed="false">Full files</button>
-            <button type="button" data-view="excerpts" aria-pressed="true">Selected lines</button>
-          </div>
-        </div>
-        <div id="excerpts" class="files" role="region" aria-label="Selected source lines" tabindex="0"><div class="file"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v15H6zM14 2v6h5M9 12h7M9 16h5"/></svg>services/delivery.py</div><pre aria-label="delivery.py"><code><span class="line"><b>1</b><span><span class="kw">from</span> .rates <span class="kw">import</span> <span class="fn">delivery_rate</span></span></span><span class="line"><b>11</b><span><span class="kw">def</span> <span class="fn">delivery_fee</span>(order):</span></span><span class="line"><b>12</b><span>    <span class="kw">if</span> order.pickup:</span></span><span class="line"><b>13</b><span>        <span class="kw">return</span> <span class="num">0</span></span></span><span class="line"><b>14</b><span>    <span class="kw">return</span> <span class="fn">delivery_rate</span>(order.subtotal, order.remote)</span></span></code></pre><div class="file"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v15H6zM14 2v6h5M9 12h7M9 16h5"/></svg>services/rates.py</div><pre aria-label="rates.py"><code><span class="line"><b>1</b><span>FREE_FROM = <span class="num">7500</span></span></span><span class="line"><b>2</b><span>STANDARD = <span class="num">490</span></span></span><span class="line pin" tabindex="-1"><b>3</b><span><span class="fn">REMOTE_FEE</span> = <span class="num">250</span></span></span><span class="line"><b>4</b><span></span></span><span class="line"><b>5</b><span></span></span><span class="line"><b>6</b><span><span class="kw">def</span> <span class="fn">delivery_rate</span>(subtotal, remote):</span></span><span class="line"><b>7</b><span>    base = <span class="num">0</span> <span class="kw">if</span> subtotal &gt;= FREE_FROM <span class="kw">else</span> STANDARD</span></span><span class="line"><b>8</b><span>    <span class="kw">return</span> base + (<span class="fn">REMOTE_FEE</span> <span class="kw">if</span> remote <span class="kw">else</span> <span class="num">0</span>)</span></span></code></pre></div>
-        <div id="source" class="files" role="region" aria-label="Both full source files" tabindex="0" hidden><div class="file"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v15H6zM14 2v6h5M9 12h7M9 16h5"/></svg>services/delivery.py</div><pre aria-label="delivery.py"><code><span class="line chosen"><b>1</b><span><span class="kw">from</span> .rates <span class="kw">import</span> <span class="fn">delivery_rate</span></span></span><span class="line"><b>2</b><span></span></span><span class="line"><b>3</b><span><span class="kw">def</span> <span class="fn">search_regions</span>(warehouses, postcode):</span></span><span class="line"><b>4</b><span>    matches = []</span></span><span class="line"><b>5</b><span>    <span class="kw">for</span> warehouse <span class="kw">in</span> warehouses:</span></span><span class="line"><b>6</b><span>        <span class="kw">if</span> postcode <span class="kw">in</span> warehouse.coverage:</span></span><span class="line"><b>7</b><span>            matches.append(warehouse.region)</span></span><span class="line"><b>8</b><span>    <span class="kw">return</span> sorted(matches)</span></span><span class="line"><b>9</b><span></span></span><span class="line"><b>10</b><span></span></span><span class="line chosen"><b>11</b><span><span class="kw">def</span> <span class="fn">delivery_fee</span>(order):</span></span><span class="line chosen"><b>12</b><span>    <span class="kw">if</span> order.pickup:</span></span><span class="line chosen"><b>13</b><span>        <span class="kw">return</span> <span class="num">0</span></span></span><span class="line chosen"><b>14</b><span>    <span class="kw">return</span> <span class="fn">delivery_rate</span>(order.subtotal, order.remote)</span></span><span class="line"><b>15</b><span></span></span><span class="line"><b>16</b><span></span></span><span class="line"><b>17</b><span><span class="kw">def</span> <span class="fn">printable_label</span>(address):</span></span><span class="line"><b>18</b><span>    parts = [</span></span><span class="line"><b>19</b><span>        address.name,</span></span><span class="line"><b>20</b><span>        address.street,</span></span><span class="line"><b>21</b><span>        address.postcode,</span></span><span class="line"><b>22</b><span>        address.city,</span></span><span class="line"><b>23</b><span>    ]</span></span><span class="line"><b>24</b><span>    <span class="kw">return</span> <span class="str">&quot;\n&quot;</span>.join(value <span class="kw">for</span> value <span class="kw">in</span> parts <span class="kw">if</span> value)</span></span><span class="line"><b>25</b><span></span></span><span class="line"><b>26</b><span></span></span><span class="line"><b>27</b><span><span class="kw">def</span> <span class="fn">carrier_reference</span>(order):</span></span><span class="line"><b>28</b><span>    year = order.created_at.year</span></span><span class="line"><b>29</b><span>    <span class="kw">return</span> f&quot;PKG-{year}-{order.number:08d}&quot;</span></span></code></pre><div class="file"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v15H6zM14 2v6h5M9 12h7M9 16h5"/></svg>services/rates.py</div><pre aria-label="rates.py"><code><span class="line chosen"><b>1</b><span>FREE_FROM = <span class="num">7500</span></span></span><span class="line chosen"><b>2</b><span>STANDARD = <span class="num">490</span></span></span><span class="line pin" tabindex="-1"><b>3</b><span><span class="fn">REMOTE_FEE</span> = <span class="num">250</span></span></span><span class="line chosen"><b>4</b><span></span></span><span class="line chosen"><b>5</b><span></span></span><span class="line chosen"><b>6</b><span><span class="kw">def</span> <span class="fn">delivery_rate</span>(subtotal, remote):</span></span><span class="line chosen"><b>7</b><span>    base = <span class="num">0</span> <span class="kw">if</span> subtotal &gt;= FREE_FROM <span class="kw">else</span> STANDARD</span></span><span class="line chosen"><b>8</b><span>    <span class="kw">return</span> base + (<span class="fn">REMOTE_FEE</span> <span class="kw">if</span> remote <span class="kw">else</span> <span class="num">0</span>)</span></span><span class="line"><b>9</b><span></span></span><span class="line"><b>10</b><span></span></span><span class="line"><b>11</b><span><span class="kw">def</span> <span class="fn">insurance_rate</span>(declared, fragile):</span></span><span class="line"><b>12</b><span>    rate = <span class="num">0.014</span> <span class="kw">if</span> fragile <span class="kw">else</span> <span class="num">0.008</span></span></span><span class="line"><b>13</b><span>    <span class="kw">return</span> max(<span class="num">75</span>, round(declared * rate))</span></span><span class="line"><b>14</b><span></span></span><span class="line"><b>15</b><span></span></span><span class="line"><b>16</b><span><span class="kw">def</span> <span class="fn">storage_fee</span>(days, daily):</span></span><span class="line"><b>17</b><span>    <span class="kw">return</span> max(<span class="num">0</span>, days - <span class="num">3</span>) * daily</span></span><span class="line"><b>18</b><span></span></span><span class="line"><b>19</b><span></span></span><span class="line"><b>20</b><span><span class="kw">def</span> <span class="fn">display_cents</span>(cents):</span></span><span class="line"><b>21</b><span>    <span class="kw">return</span> f&quot;${cents / <span class="num">100</span>:.2f}&quot;</span></span></code></pre></div>
-        <noscript><p class="nojs">The selected lines appear above. Enable JavaScript to compare them with the full files.</p></noscript>
-      </div>
-      <div class="receipt">
-        <div class="answer">
-          <div class="caption">From the source</div>
-          <div class="literal">REMOTE_FEE <span>= 250</span></div>
-          <p>Pickup orders return zero. For a delivery to a remote address, the rate function adds 250 to the base fee.</p>
-          <button type="button" class="trace" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0M12 2v5m0 10v5M2 12h5m10 0h5M12 12h.02"/></svg> Show rates.py, line 3 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
-        </div>
-        <div class="measure">
-          <label for="counter">Token counter</label>
-          <select id="counter" disabled><option value="0" data-before="297" data-after="114">DeepSeek V4.1 Flash 1214</option><option value="1" data-before="274" data-after="104">cl100k_base</option><option value="2" data-before="273" data-after="103">o200k_base</option></select>
-          <div aria-live="polite" aria-atomic="true" class="live">
-            <div class="total"><span id="reduction">61.6%</span><span>fewer tool-result tokens</span></div>
-            <div class="mrow"><span>Full files</span><strong id="before">297</strong></div>
-            <meter aria-label="Full files" value="297" max="297" id="m0">297</meter>
-            <div class="mrow"><span>Selected lines</span><strong id="after">114</strong></div>
-            <meter aria-label="Selected lines" value="114" max="297" id="m1">114</meter>
-          </div>
-        </div>
+    <div class="label">01 <span></span> Recorded example</div>
+    <div class="section-heading"><h2 id="exam">Checking a delivery fee.</h2><span class="pill">Python · 2 files</span></div>
+    <p class="subtitle">A developer wanted to check the extra fee for a remote address. Compare the token counts for the two files used in that task.</p>
+    <div class="comparison" role="group" aria-labelledby="chooser">
+      <h3 id="chooser">Token counter</h3>
+      <p class="hint">Choose a counter to see its recorded measurement.</p>
+          <input class="sr" id="choice-0" type="radio" name="counter" checked><label for="choice-0"><span class="dot" aria-hidden="true"></span>DeepSeek V4.1 Flash 1214</label>
+          <input class="sr" id="choice-1" type="radio" name="counter"><label for="choice-1"><span class="dot" aria-hidden="true"></span>cl100k_base</label>
+          <input class="sr" id="choice-2" type="radio" name="counter"><label for="choice-2"><span class="dot" aria-hidden="true"></span>o200k_base</label>
+      <div class="chart" aria-live="polite" aria-atomic="true">
+        <div class="chart-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v16h18M7 6h14M7 11h9M7 16h5"/></svg> Input tokens <span>Two file reads</span></div>
+            <div class="reading set-0">
+              <div class="metric"><b>61.6<span>%</span></b><span>fewer tokens</span></div>
+              <div class="series"><div class="value"><span>Original</span><strong>297</strong></div><div class="rail" aria-hidden="true"><i></i></div></div>
+              <div class="series"><div class="value"><span>With Evidence Link</span><strong>114</strong></div><div class="rail" aria-hidden="true"><i></i></div></div>
+              <div class="delta"><span>183 tokens saved</span><span>297 − 114</span></div>
+            </div>
+            <div class="reading set-1">
+              <div class="metric"><b>62.0<span>%</span></b><span>fewer tokens</span></div>
+              <div class="series"><div class="value"><span>Original</span><strong>274</strong></div><div class="rail" aria-hidden="true"><i></i></div></div>
+              <div class="series"><div class="value"><span>With Evidence Link</span><strong>104</strong></div><div class="rail" aria-hidden="true"><i></i></div></div>
+              <div class="delta"><span>170 tokens saved</span><span>274 − 104</span></div>
+            </div>
+            <div class="reading set-2">
+              <div class="metric"><b>62.3<span>%</span></b><span>fewer tokens</span></div>
+              <div class="series"><div class="value"><span>Original</span><strong>273</strong></div><div class="rail" aria-hidden="true"><i></i></div></div>
+              <div class="series"><div class="value"><span>With Evidence Link</span><strong>103</strong></div><div class="rail" aria-hidden="true"><i></i></div></div>
+              <div class="delta"><span>170 tokens saved</span><span>273 − 103</span></div>
+            </div>
       </div>
     </div>
-    <div class="footnote"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v5M12 7h.01"/></svg><p>One recorded example from the private API. The counts include excerpt labels and cover only text returned by the two file reads. They exclude chat history, tool definitions, model output, caching and retries. No model was called.</p></div>
-    <p class="sr" id="announce" role="status"></p>
+    <p class="footnote">One recorded task. The percentages apply only to the two file reads. Actual API costs vary.</p>
   </section>
-  <section class="method" id="method" aria-labelledby="flow">
+  <section class="scope" id="method" aria-labelledby="flow">
     <div class="wrap">
-      <div class="label">02 <span></span> How it works</div>
-      <h2 id="flow">Between a file read and a model call.</h2>
+      <div class="label">02 <span></span> Scope</div>
+      <h2 id="flow">What the numbers mean.</h2>
       <div class="steps">
-        <article><div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6l5 5v11H9zM15 2v6h5M5 6H3v16h13v-1"/></svg></div><h3>Supply the reads</h3><p>Your application chooses which completed file reads to share with the private API, along with the question and any lines to preserve.</p></article>
-        <article><div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0M12 2v5m0 10v5M2 12h5m10 0h5M12 12h.02"/></svg></div><h3>Review the evidence</h3><p>Check the selected text against the source paths and ranges. If the task needs broader context, keep the full files.</p></article>
-        <article><div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 14h9M7 9h13M7 4h6"/></svg></div><h3>Compare the cost</h3><p>Check token counts and expected cache pricing. Your application decides which version to send to the model.</p></article>
+        <article><div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8m-8 4h5"/></svg></div><h3>One task</h3><p>Both counts cover the same question and the same two Python files. Other tasks can give different results.</p></article>
+        <article><div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9m8 10V4m8 15v-6M2 21h20"/></svg></div><h3>Three counters</h3><p>Different counters divide text into tokens differently. Compare the two bars using the same counter.</p></article>
+        <article><div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg></div><h3>Cost depends on usage</h3><p>Your provider’s pricing and the rest of the conversation affect the final bill. This example measures input tokens only.</p></article>
       </div>
     </div>
   </section>
   <section class="faq wrap" id="faq" aria-labelledby="questions">
-    <div><div class="label">03 <span></span> FAQ</div><h2 id="questions">Before you build.</h2></div>
+    <div><div class="label">03 <span></span> FAQ</div><h2 id="questions">About the preview.</h2></div>
     <div class="questions">
-      <details><summary>Can I try this with my own code?</summary><p>The public preview uses a fixed Python example. The API is private. This page has no upload form and never reads files from your device.</p></details>
-      <details><summary>Does a smaller input always cost less?</summary><p>A shorter request can cost more if it loses a cache discount or needs a retry. Compare the cost of completing the entire task, including output and any follow-up calls.</p></details>
-      <details><summary>What happens if a required source is missing?</summary><p>The API can decline a request when it cannot locate a required declaration. A client should ask for the missing file or review the original input before proceeding.</p></details>
-      <details><summary>Do the excerpts preserve runtime behavior?</summary><p>Line references let you verify the selected text. Dynamic dispatch, initialization and other runtime behavior can depend on code outside the selection. Test changes against the full project.</p></details>
-      <details><summary>Are these live model results?</summary><p>The figures come from three token counters applied to the same read results. Changing the counter displays a recorded measurement. The model's response quality and the final bill were not measured in this example.</p></details>
+      <details><summary>Can I try my own project?</summary><p>The API is private. This preview uses one recorded example. It has no upload form and needs no API key.</p></details>
+      <details><summary>Does this page call a model?</summary><p>No. Switching counters displays recorded measurements in your browser. It makes no API requests.</p></details>
+      <details><summary>How do I read the result?</summary><p>With the DeepSeek counter, the two file reads went from 297 tokens to 114. That saves 183 input tokens on this example.</p></details>
+      <details><summary>Does this measure answer quality?</summary><p>No. The figures measure the size of the input. Checking an answer for correctness requires a separate evaluation.</p></details>
     </div>
   </section>
 </main>

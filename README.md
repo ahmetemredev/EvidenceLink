@@ -2,41 +2,18 @@
 
 # Evidence Link
 
-Evidence Link turns long file reads into focused excerpts for coding agents. Each excerpt points to the original file and line numbers so you can review what goes into the next model call.
+Evidence Link helps coding agents use fewer input tokens while keeping code easy to check against its source.
 
-**[Explore the interactive example ↗](https://ahmetemredev.github.io/EvidenceLink/)**
+[Compare the recorded token counts ↗](https://ahmetemredev.github.io/EvidenceLink/#example)
 
-This repository hosts a public walkthrough of a private API. The example runs in your browser with two fixed Python files. It accepts no uploads, needs no credentials and calls no model.
+## The example
 
-## One question, two files
+A developer wanted to check the surcharge for a remote delivery. The comparison covers two Python files from that task. You can switch between three token counters to see the measurements.
 
-*What extra fee applies when a delivery address is remote?*
+The figures describe one example. They cover the two file reads only. They do not measure answer quality or predict a change in your bill.
 
-The answer depends on both the order and the rate calculation.
+## Access
 
-| Source | Evidence |
-| --- | --- |
-| `delivery.py` · lines 1, 11–14 | Pickup orders return zero. Other orders call the imported `delivery_rate` function. |
-| `rates.py` · lines 1–8 | The calculation adds `REMOTE_FEE` for remote deliveries. Line 3 sets that amount to `250`. |
-
-The excerpt leaves out address formatting, carrier references and unrelated insurance calculations. Switch to **Full files** to inspect the omitted lines.
-
-## What changed in this example
-
-| Token counter | Full files | Selected text | Reduction |
-| --- | ---: | ---: | ---: |
-| DeepSeek V4.1 Flash 1214 | 297 | 114 | 61.6% |
-| cl100k_base | 274 | 104 | 62.0% |
-| o200k_base | 273 | 103 | 62.3% |
-
-These measurements cover the two tool results, including excerpt labels. They exclude the rest of the conversation, tool definitions, output, retries and cache discounts. They measure one example and do not predict an invoice or establish answer quality.
-
-## Design choices
-
-- **Keep source locations.** A developer can review an excerpt against the original lines.
-- **Make uncertainty visible.** If a required source is missing, the API can decline to select a partial result.
-- **Leave the model call to the client.** The application chooses whether to send the proposed input or retain the original files.
-
-The selection engine and account infrastructure stay private. The public site contains only project information and the recorded example. Please keep private source code, credentials and personal data out of public issues.
+This repository contains the public preview. The API and its implementation are private. The preview runs without uploads, API keys or live model calls.
 
 Built by [Ahmet Emre](https://github.com/ahmetemredev).
