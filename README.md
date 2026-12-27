@@ -4,7 +4,7 @@
 
 Evidence Link turns long file reads into focused excerpts for coding agents. Each excerpt points to the original file and line numbers so you can review what goes into the next model call.
 
-**[Explore the interactive example ↗](https://ahmetemredev.github.io/BIO/)**
+**[Explore the interactive example ↗](https://ahmetemredev.github.io/EvidenceLink/)**
 
 This repository hosts a public walkthrough of a private API. The example runs in your browser with two fixed Python files. It accepts no uploads, needs no credentials and calls no model.
 
