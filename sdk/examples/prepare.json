@@ -1,0 +1,21 @@
+{
+  "question": "Follow the supplied imports used by delivery_fee. Which supplement applies to remote addresses?",
+  "reads": [
+    {
+      "path": "services/delivery.py",
+      "text": "from .rates import delivery_rate\n\ndef search_regions(warehouses, postcode):\n    matches = []\n    for warehouse in warehouses:\n        if postcode in warehouse.coverage:\n            matches.append(warehouse.region)\n    return sorted(matches)\n\n\ndef delivery_fee(order):\n    if order.pickup:\n        return 0\n    return delivery_rate(order.subtotal, order.remote)\n\n\ndef printable_label(address):\n    parts = [\n        address.name,\n        address.street,\n        address.postcode,\n        address.city,\n    ]\n    return \"\\n\".join(value for value in parts if value)\n\n\ndef carrier_reference(order):\n    year = order.created_at.year\n    return f\"PKG-{year}-{order.number:08d}\"\n"
+    },
+    {
+      "path": "services/rates.py",
+      "text": "FREE_FROM = 7500\nSTANDARD = 490\nREMOTE_FEE = 250\n\n\ndef delivery_rate(subtotal, remote):\n    base = 0 if subtotal >= FREE_FROM else STANDARD\n    return base + (REMOTE_FEE if remote else 0)\n\n\ndef insurance_rate(declared, fragile):\n    rate = 0.014 if fragile else 0.008\n    return max(75, round(declared * rate))\n\n\ndef storage_fee(days, daily):\n    return max(0, days - 3) * daily\n\n\ndef display_cents(cents):\n    return f\"${cents / 100:.2f}\"\n"
+    }
+  ],
+  "select": {
+    "kind": "context",
+    "scope": "project",
+    "targets": [
+      "delivery_fee"
+    ]
+  },
+  "min_save_bps": 1000
+}
