@@ -2,6 +2,8 @@
 
 *An engineering note by [Ahmet Emre](https://github.com/ahmetemredev), who builds Evidence Link.*
 
+[Change the invoices and page size in your browser](https://evidencelink.dev/research/invoices/) · [Compare the original with the returned text](https://evidencelink.dev/demo/#invoice)
+
 Two invoices are overdue. One is paid. An export with a page size of one returns only invoice A. The test that checks every exported invoice is overdue still passes.
 
 That’s a surprisingly easy mistake to make when testing a coding agent. A reviewer can see a real filter, quote it correctly, and still miss the bug a user cares about.

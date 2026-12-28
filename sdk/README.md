@@ -18,7 +18,7 @@ node --test tests/node.test.mjs
 
 ## Connect an invited workspace
 
-1. [Request pilot access](https://pilot.evidencelink.dev/account). Activate your invitation and create a **pilot** key in the console.
+1. [Request pilot access by email](https://pilot.evidencelink.dev/request). Ahmet reviews requests and personally emails approved applicants. Enter your one-time code only on the [pilot sign-in page](https://pilot.evidencelink.dev/account), accept your invitation and create a **pilot** key. You can register a passkey after activation.
 2. Set `EVIDENCE_LINK_API_KEY` through a server-side secret manager. Keep it out of source files, logs, URLs, screenshots, chats and client-facing apps. These clients never need your model provider key.
 3. From `sdk/`, run one pair of commands. The first reads usage. The second sends the included artificial two-file example and consumes one successful pilot operation.
 

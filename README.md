@@ -29,6 +29,6 @@ In an internal Evidence Link 1.1 study, ten OpenRouter routes each answered 32 s
 
 ## Access and license
 
-The [MIT license](sdk/LICENSE) applies only to the Python and Node.js client distributions inside `sdk/`, including their examples and tests. The hosted engine remains private. The [free pilot](https://pilot.evidencelink.dev/account) is invitation-only. The hosted service receives the full input you submit. Never send it credentials or confidential files. Keep your model key with your own application.
+The [MIT license](sdk/LICENSE) applies only to the Python and Node.js client distributions inside `sdk/`, including their examples and tests. The hosted engine remains private. The [free pilot](https://pilot.evidencelink.dev/request) accepts applications by email. API access is invitation-only. The hosted service receives the full input you submit. Never send it credentials or confidential files. Keep your model key with your own application.
 
 Built by [Ahmet Emre](https://github.com/ahmetemredev) · [evidencelink.dev](https://evidencelink.dev/) · [Contact](mailto:ahmet@evidencelink.dev) · [Report a security issue privately](SECURITY.md)
