@@ -1,10 +1,10 @@
 # Evidence Link clients
 
-Small, dependency-free HTTPS clients for Python 3.10+ and Node.js 20+. Review the files and run the tests locally before requesting access. No model account is needed to run the tests or the sample API request.
+Small, dependency-free HTTPS clients for Python 3.10+ and Node.js 20+. Review the files and run the tests locally before starting your trial. No model account is needed to run the tests or the sample API request.
 
 - [Python client](python/evidence_link.py) · [Runnable example](python/example.py)
 - [Node.js client](node/evidence-link.mjs) · [Runnable example](node/example.mjs)
-- [Synthetic request](examples/prepare.json) · [Pilot terms](https://pilot.evidencelink.dev/terms) · [Privacy](https://pilot.evidencelink.dev/privacy)
+- [Synthetic request](examples/prepare.json) · [Trial terms](https://pilot.evidencelink.dev/terms) · [Privacy](https://pilot.evidencelink.dev/privacy)
 
 ## Try the tests offline
 
@@ -16,11 +16,11 @@ python3 -IB tests/test_python.py
 node --test tests/node.test.mjs
 ```
 
-## Connect an invited workspace
+## Connect a workspace
 
-1. [Request pilot access by email](https://pilot.evidencelink.dev/request). Ahmet reviews requests and personally emails approved applicants. Enter your one-time code only on the [pilot sign-in page](https://pilot.evidencelink.dev/account), accept your invitation and create a **pilot** key. You can register a passkey after activation.
+1. [Start a free trial](https://pilot.evidencelink.dev/request) with Google or ChatGPT, or request a manually delivered email code. Use codes only on the [sign-in page](https://pilot.evidencelink.dev/account). Accept the terms to begin the trial, then create an API key.
 2. Set `EVIDENCE_LINK_API_KEY` through a server-side secret manager. Keep it out of source files, logs, URLs, screenshots, chats and client-facing apps. These clients never need your model provider key.
-3. From `sdk/`, run one pair of commands. The first reads usage. The second sends the included artificial two-file example and consumes one successful pilot operation.
+3. From `sdk/`, run one pair of commands. The first reads usage. The second sends the included artificial two-file example and consumes one successful API operation.
 
 ```sh
 python3 -I python/example.py --check
@@ -67,12 +67,12 @@ Keep original inputs. Compare each returned excerpt with its source before forwa
 
 Both clients generate a unique `Idempotency-Key` per call and make up to two attempts by default. An explicit value can be supplied with `idempotency_key` in Python or `{ idempotencyKey }` in Node. Reuse an identical request and the same key for a retry. Successful replay stays within the original quota debit for 24 hours. A new key represents a new operation. Use one operation at a time. Check activity before retrying after an ambiguous timeout.
 
-Use `get("usage")`, `get("prices")` or `get("activity")` for reads. The free, invitation-only pilot includes 1,000 successful POSTs over 14 days, shared across up to two keys. Six POSTs per rolling minute apply to the workspace, including retries. A 429 or 503 can specify `Retry-After`. New work stops when the allowance is used.
+Use `get("usage")`, `get("prices")` or `get("activity")` for reads. The free trial includes 1,000 successful POSTs over 14 days, shared across up to two keys. Six POSTs per rolling minute apply to the workspace, including retries. Across all workspaces the service admits up to 60 processing requests per rolling minute and 10,000 per UTC day. These limits include retries and engine errors. Only new successful operations use your personal allowance. A 429 or 503 can specify `Retry-After`. New work stops when the allowance is used.
 
 The clients validate response consistency for `optimize` and `batch`. Those checks cover hashes and counts. They cannot decide whether an excerpt preserves the right evidence.
 
 ## License and support
 
-The [MIT license](LICENSE) covers the Python and Node.js client distributions in this folder, including their examples and tests. The hosted service and private processing engine remain separate. Access to the hosted API is governed by the [pilot terms](https://pilot.evidencelink.dev/terms).
+The [MIT license](LICENSE) covers the Python and Node.js client distributions in this folder, including their examples and tests. The hosted service and private processing engine remain separate. Access to the hosted API is governed by the [trial terms](https://pilot.evidencelink.dev/terms).
 
 Contact [Ahmet Emre](https://github.com/ahmetemredev) at [ahmet@evidencelink.dev](mailto:ahmet@evidencelink.dev). Keep credentials, source content and private identifiers out of public issues.
